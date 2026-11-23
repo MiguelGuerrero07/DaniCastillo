@@ -1,0 +1,37 @@
+<!--
+  @description       : 
+  @author            : josue.quintanar@globant.com
+  @group             : 
+  @last modified on  : 05-23-2023
+  @last modified by  : estefania.jaramillo@globant.com
+-->
+<template>
+    <div style="border-bottom: 1px solid #eeeeee;">
+        <h1 class="slds-text-heading_small slds-var-p-vertical_xx-small">Planes y Disposivos > <span class="slds-text-title">{_acuerdo.Acuerdo.tipoAcuerdo}</span> </h1>
+    </div>
+    <br/>
+    <template if:true={showFamilias}>
+      <c-ccp_modelador-familias-planes_lwc value-familia={valueFamilia} options-familia={optionsFamilia} onselected={filterPlanesByFamilia} is-familia-selected={showPlanes}> </c-ccp_modelador-familias-planes_lwc>
+    </template>
+    <template if:true={showPlanes}>
+      <c-ccp_modelador-planes_lwc options-plan={optionsPlan} onselected={handleNextScreen}> </c-ccp_modelador-planes_lwc>
+    </template>
+      
+    <template if:true={showStreamingSocialApps}>
+        <c-ccp_modelador-Apps product-id={planId} plan={selectedPlan} onnextscreen={handlerSelectedPlan}  onchangeplan={handlerChangePlan}> </c-ccp_modelador-Apps>
+    </template>
+    
+    <template if:true={showDispositivos}>
+      <template if:true={selectedPlan}>
+        <c-ccp_modelador-banner-plan_lwc plan={selectedPlan} onchangeplan={handlerChangePlan}> </c-ccp_modelador-banner-plan_lwc>
+      </template>
+      <c-ccp_modelador-dispositivos_lwc dispositivos={dispositivos} onselected={handlerSelectedDispositivo}> </c-ccp_modelador-dispositivos_lwc>
+    </template>
+    <template if:true={showConfig}>
+      <c-ccp_modelador-planes-disp-config_lwc opportunity-id={opportunityId} selected-plan={selectedPlan} selected-dispositivo={selectedDispositivo} onchangeplan={handlerChangePlan} onchangedispositivo={handlerChangeDispositivo} onchangedcompromiso={handlerChangedCompromiso} solo-b-y-d={soloBYD} tipo-movimiento-value={tipoMovimientoValue} onchangetipomovimiento={handleChangeTipoMovimiento} familia={valueFamilia} tipo-movimiento={_acuerdo.Acuerdo.tipoOportunidad}> </c-ccp_modelador-planes-disp-config_lwc>
+    </template>
+    <template if:true={showLoading}>
+      <c-ccp_modelador-pantalla-loading_lwc  msg-loading={msgLoading}></c-ccp_modelador-pantalla-loading_lwc>
+      <!-- <lightning-spinner alternative-text="Loading" size="large"></lightning-spinner> -->
+  </template>
+</template>

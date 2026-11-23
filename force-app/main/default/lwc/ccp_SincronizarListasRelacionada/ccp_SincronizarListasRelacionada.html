@@ -1,0 +1,10 @@
+<template>
+    <lightning-card>
+        <lightning-flow
+            flow-api-name={flowApiName}
+            flow-input-variables={flowVariables}
+            record-id={recordId}
+            onstatuschange={handleFlowFinish}>
+        </lightning-flow>
+    </lightning-card>
+</template>

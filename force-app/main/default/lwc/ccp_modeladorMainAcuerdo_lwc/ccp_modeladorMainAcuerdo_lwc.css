@@ -1,0 +1,36 @@
+.iconColor{
+    fill : none;
+    stroke: gray;
+    stroke-width: 0.6;
+}
+.iconContainer{
+    width : 40px;
+    height:40px;
+    display:inline-block;
+    clip-path: polygon(20% 0, 100% 0%, 100% 100%, 20% 100%);
+}
+
+.circle{
+    width: 0.50rem;
+    height: 0.50rem;
+    border-radius: 50%;
+    display: inline-block;
+    margin-left: 2px;
+
+}
+
+.circle-lineas-activas {
+    background: #45c65a;
+}
+
+.circle-lineas-prospectadas {
+    background: #5867e8;
+}
+
+.custom-title{
+    color: rgb(62, 62, 60);
+}
+
+.custom-text{
+    color : rgb(8, 7, 7);
+}

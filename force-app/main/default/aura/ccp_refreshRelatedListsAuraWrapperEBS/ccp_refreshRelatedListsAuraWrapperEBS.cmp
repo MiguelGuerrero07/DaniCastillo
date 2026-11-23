@@ -1,0 +1,15 @@
+<!-- 
+  Nombre          : ccp_refreshRelatedListsAuraWrapperEBS
+  Tipo            : Aura Component
+  Autor           : Daniel B. Castillo dc236m
+  Fecha creación  : [30/09/2025]
+  Descripción     : 
+    Componente Aura intermediario que permite a un LWC refrescar las listas relacionadas estándar
+    en una página de registro de Salesforce. Recibe el recordId y escucha el evento personalizado 
+    'refreshrelatedlists' desde el LWC para refrescar visualmente la página. 
+-->
+
+<aura:component implements="flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes" access="global">
+    <aura:attribute name="recordId" type="String" />
+    <c:ccp_SincronizarListasRelacionada recordId="{!v.recordId}" onrefreshrelatedlists="{!c.handleRefresh}" />
+</aura:component>

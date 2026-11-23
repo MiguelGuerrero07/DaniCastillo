@@ -1,0 +1,10 @@
+.THIS .custom-border{
+    border-bottom: 1px dotted;
+}
+
+
+.THIS .c-container{
+    height: 200px;
+    /* width: 500px; */
+    overflow-y: scroll;
+}

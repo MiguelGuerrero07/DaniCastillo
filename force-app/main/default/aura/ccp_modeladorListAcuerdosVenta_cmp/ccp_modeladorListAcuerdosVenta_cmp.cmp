@@ -1,0 +1,90 @@
+<!--
+  @description       : 
+  @author            : josue.quintanar@globant.com
+  @group             : 
+  @last modified on  : 09-23-2022
+  @last modified by  : danielamador.vargas@globant.com
+-->
+<aura:component
+	implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction"
+	access="global" controller="ccp_ModeladorFinanciero_ctr">
+    <aura:attribute name="showSpin" type="boolean" default="false"/>
+	<aura:attribute name="recordId" type="String" />
+    <aura:attribute name="quoteId" type="String" />
+    <aura:attribute name="Quotes" type="Quote" />
+    <aura:attribute name="status" type="String" default="new"/>
+    <aura:attribute name="numQuotes" default="0" type="Integer"/>
+    <aura:attribute name="isCommunity" default="false" type="Boolean"/><!--Atributo para comunidades-->
+    <aura:attribute name="OppObj" type="Object"></aura:attribute><!--Atributo para obtener la oportunidad DAVS 22/Septiembre/2022-->
+    <aura:attribute name="recordLoadError" type="String"></aura:attribute><!--Guarda Errores en caso de los que haya al momento de cargar el registro de la oportunidad DAVS 22/Septiembre/2022-->
+    <aura:handler name="init" value="{!this}" action="{!c.init}" />
+	<lightning:workspaceAPI aura:id="workspace" />
+    <lightning:navigation aura:id="navService"/>
+    <!--recordData para llenar la oportunidad-->
+    <force:recordData aura:id="record"
+    recordId="{!v.recordId}"
+    fields = "StageName,Motivo_de_baja_de_oportunidad__c,Submotivo__c"
+    targetFields="{!v.OppObj}"
+    targetError="{!v.recordLoadError}"
+    recordUpdated="{!c.handleRecordChanged}"/>
+    <!--recordUpdated="{!c.init}"/-->
+    <!--finaliza recordData-->
+	<article class="slds-card customCardClass">
+        <aura:if isTrue="{!v.showSpin}">
+            <lightning:spinner size="large" ></lightning:spinner>
+        </aura:if>
+        <!-- HEADER CARD -->
+        <div class="slds-card__header slds-var-p-around_medium slds-grid" style="background-color: rgb(242, 242, 242);">
+            <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                <div class="slds-media__figure">
+					<lightning:icon iconName="standard:service_contract" alternativeText="Acuerdo de venta" title="Acuerdo de venta" size="small" />
+                    <!-- <lightning-icon icon-name="standard:account" alternative-text="Cuentas" size="small" title="Cuentas"></lightning-icon> -->
+                </div>
+                <div class="slds-media__body">
+                    <h2 class="slds-card__header-title">
+                        <a href="javascript:void(0);" class="slds-card__header-link slds-truncate" title="Acuerdos de venta">
+                            <span>Acuerdos de venta ({!v.numQuotes})</span>
+                        </a>
+                    </h2>
+                </div>
+				<lightning:button aura:id="nuevoAcuerdo" label="Nuevo" onclick="{!c.handleNewQuote }" />
+            </header>
+        </div>
+        <!-- BODY CARD -->
+        <!-- <div class="slds-scrollable_y" style="height:20rem"> -->
+            <div class="slds-card__body slds-card__body_inner c-container">
+                <div class="lgc-bg">
+                    <ul class="slds-has-dividers_bottom-space">
+                        <aura:iteration items="{!v.Quotes}" indexVar="index" var="item">
+                            <li>
+                                <article class="slds-tile slds-var-m-vertical_x-small">
+                                    <h3 class="slds-truncate" title="{!item.Name}">
+                                      <a class="custom-border" onclick="{!c.handleSelectedItem}" href="javascript:void(0)" id="{!item.Id}">{!item.Name}</a>
+                                    </h3>
+                                    <div class="slds-card__body">
+                                        <div class="slds-tile__detail">
+                                            <dl class="slds-list_horizontal slds-wrap">
+                                              <dt class="slds-item_label slds-text-color_weak slds-truncate" title="Estado">Estado:</dt>
+                                              <dd class="slds-item_detail slds-truncate" >{!item.CCP_EstadoEBS__c}</dd>
+                                              <dt class="slds-item_label slds-text-color_weak slds-truncate" title="Estado">Descripción:</dt>
+                                              <dd class="slds-item_detail slds-truncate" >{!item.CCP_DescripcionEBS__c}</dd>
+                                              <dt class="slds-item_label slds-text-color_weak slds-truncate" title="Estado">Fecha de creación:</dt>
+                                              <dd class="slds-item_detail slds-truncate" >
+                                                 
+                                                  <lightning:formattedDateTime value="{!item.CreatedDate}" year="2-digit" month="short" day="2-digit" weekday="long" /></dd>
+                                            </dl>
+                                          </div>
+                                    </div>
+                                </article>
+                            </li>
+                        </aura:iteration>
+                    </ul>
+                </div>
+            </div>
+        <!-- </div> -->
+        <!-- FOOTER CARD -->
+        <!-- <footer class="slds-card__footer">
+        </footer> -->
+    </article>
+
+</aura:component>

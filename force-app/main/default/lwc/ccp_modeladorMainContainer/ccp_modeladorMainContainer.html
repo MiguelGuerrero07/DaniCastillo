@@ -1,0 +1,274 @@
+<!--
+  @description       : 
+  @author            : josue.quintanar@globant.com
+  @group             : 
+  @last modified on  : 06-09-2026
+  @last modified by  : daniel B. Castillo Gonzalez
+-->
+<template>
+    
+    <article class="slds-card">
+        <!-- Spinner Global-->
+        <template if:true={showSpinnerGl}>
+            <lightning-spinner  alternative-text="Cargando.." size="large"></lightning-spinner>
+        </template>
+        <!-- HEADER -->
+        <div class="slds-card__header slds-grid" style="background-color: #f3f2f2;">
+            <c-ccp_modelador-header_lwc titulo={TITULO_HEADER}  sub-titulo={subTituloHeader}></c-ccp_modelador-header_lwc>
+        </div>
+            <!-- HEADER -->
+        <!-- NAVBAR -->
+        <div class="slds-var-p-vertical_xx-small custom-p-horizontal_x-large slds-var-m-top_small custom-m-horizontal_x-large">
+            <c-ccp_modelador-nav_lwc current-step={currentStep}></c-ccp_modelador-nav_lwc>
+        </div>
+        <!-- NAVBAR -->
+        <!-- BODY -->
+        <div class="slds-card__body slds-card__body_inner slds-var-p-vertical_xx-small custom-m-horizontal_x-large">
+            <!--1. ACUERDO -->
+            <template if:true={isStepAcuerdo}>
+                <c-ccp_modelador-main-acuerdo_lwc acuerdo={acuerdoVentaRoot.Acuerdo}></c-ccp_modelador-main-acuerdo_lwc>
+            </template>
+            <!-- ACUERDO -->
+
+            <!--2. PLANES Y DISPOSITIVOS --> 
+            <template if:true={isStepDispositivosPlanes}>
+                <c-ccp_modelador-main-planes-dispositivos_lwc quote-id={acuerdoVentaRoot.idQuote} onenablebutton={handlerEnableButton} onerror={showErrorByEvent} config-family={jsonMapConfiguracionFamilia} acuerdo={acuerdoVentaRoot} if-create-offer-container={ifCreateOfferContainer} > </c-ccp_modelador-main-planes-dispositivos_lwc>
+            </template>
+            <!-- PLANES Y DISPOSITIVOS -->
+
+            <!-- RESUMEN DISPOSITIVOS Y PLANES -->
+            <template if:true={isStepResumen}>
+                <!-- HEADER -->
+                <c-ccp_modelador-banner_lwc acuerdo={acuerdoVentaRoot} onreturn={handleStepAcuerdo} onenablebutton={handlerEnableButton} is-mostrar-impuestos={isMostrarImpuestos} onmostrarimpuesto={handleMostrarImpuestos}></c-ccp_modelador-banner_lwc>
+                <!-- HEADER -->
+                <!-- Spinner -->
+                <template if:true={showSpinner}>
+                    <lightning-spinner class="slds-is-fixed" alternative-text="Cargando.." size="large" variant="brand"></lightning-spinner>
+                </template>
+                <!--Container-->                   
+                    <lightning-accordion allow-multiple-sections-open active-section-name="A">
+            
+                        <!-- OFERTAS DE NEGOCIOS -->
+                        <lightning-accordion-section name="A" label="Ofertas de negocios">
+                            <template if:true={finCalculos}>
+                                <c-ccp_modelador-main-resumen_lwc lst-ofertas-negocio={acuerdoVentaRoot.OfertasComerciales} onaddoferta={handlerAddOferta} ondeleteoferta={handlerDeleteOferta} onaddaddon={handlerAddOn} onmodificarsubscripciones={handlerModificarSubscripciones} ingreso-total={facturacion} isenabledactions={isenabledactions} is-mostrar-impuestos={isMostrarImpuestos} map-impuestos-root={acuerdoVentaRoot} onasignarnir={handleSelectedNIR}></c-ccp_modelador-main-resumen_lwc>
+                            </template>
+                            
+                        </lightning-accordion-section>
+                        <!-- OFERTAS DE NEGOCIOS -->
+                        <!-- SEMAFORO -->
+                        <lightning-accordion-section name="B" label="Semáforo Financiero">
+                            <c-ccp_modelador-semaforo-container presupuesto={acuerdoVentaRoot.idQuote} acuerdo={acuerdoVentaRoot} permite-meses-gratis={permiteMesesGratis} onmodificarafectacion={handlerModificarAfectacion} onmodificarmesesgratis={handlerModificarMesesGratis} onmodificarcondiciones={handlerModificarCondiciones} oncalculosemaforo={handlerCalculoSemaforo} cambio={cambio} calculo={calculo} onpagostotales={handlePagostotales} isenabledactions={isenabledactions} onerror={showErrorByEvent} oncambio={handlerValorCambio}></c-ccp_modelador-semaforo-container>
+                        </lightning-accordion-section>
+                        <!-- SEMAFORO -->
+                        <!-- INVENTARIO -->
+                        <lightning-accordion-section name="C" label="Inventario">
+                            <c-ccp_modelador-inventario_lwc ofertas-negocio={acuerdoVentaRoot.OfertasComerciales}></c-ccp_modelador-inventario_lwc>
+                        </lightning-accordion-section>
+                        <!-- INVENTARIO -->
+
+                        <!-- DOCUMENTACION 
+                            Agregado por Daniel B. Castillo el 16-06-25
+                            Seagregó componente para cargar documentos a repositorio
+                        -->
+                        <template if:true={showDocumentacionEBS}>
+                            <lightning-accordion-section name="D" label="Documentación">
+                                <c-ebs_-upload-customer-documents_lwc info-data={objdata} ></c-ebs_-upload-customer-documents_lwc>
+                            </lightning-accordion-section>
+                        </template>
+                        <!-- DOCUMENTACION -->
+
+                    </lightning-accordion>                    
+                <!--Container-->
+            </template>
+
+            <template if:true={isBolsaDistribucion}>
+                <c-ccp_modelador-bolsa-distribucion_lwc  acuerdo={acuerdoVentaRoot} onrefrescar={handlerRefreshData} onsetdistribucion={handlerSetDistribucion} onassingdireccion={handlerSetDireccionEntrega} onaddpersonaautorizada={handlerSetPersonasAutorizadas} ondeletereparticion={handlerDeleterReparticion} cambio={cambio} is-available-acciones={enabledActionsDistribucion} is-asignar-direcciones={enabledAssignDireccion} ontienecuentafinanciera={handleTieneCuentaFinanciera} onasignarnir={handleSelectedNIR}></c-ccp_modelador-bolsa-distribucion_lwc>
+            </template>
+
+            <!-- PANTALLA DE ERROR -->
+            <template if:true={isError}>
+                <c-ccp_modelador-pantalla-error_lwc  msg-error={msgError}></c-ccp_modelador-pantalla-error_lwc>
+            </template>
+
+            <!-- PANTALLA DE CARGA -->
+            <template if:true={showLoading}>
+                <c-ccp_modelador-pantalla-loading_lwc  msg-loading={msgLoading}></c-ccp_modelador-pantalla-loading_lwc>
+                <!-- <lightning-spinner alternative-text="Loading" size="large"></lightning-spinner> -->
+            </template>
+        </div>
+        <!-- BODY -->
+
+        <!-- FOOTER 
+        Agregado por Daniel B. Castillo el 16-06-25
+        Seagregó botón para visualizar documentos cargados y alineación de botones            
+        -->
+        <footer class="slds-card__footer">
+            <div class="slds-grid slds-grid_align-end">
+                <div class="slds-grid slds-gutters slds-wrap">
+                    <!-- Boton de documentos 2026-05-18 -->
+                    <template if:true={showVisualizarDocEBS}>
+                        <div class="slds-col">
+                            <c-ccp_doc-rep-web-launcher record-id={quoteId} object-api-name="Quote"></c-ccp_doc-rep-web-launcher>
+                        </div>
+                        <div class="slds-col">
+                            <c-ccp_flujodeventas-e-b-s-documents_lwc  
+                                record-id={quoteId} 
+                                is-community={isCommunity}>
+                            </c-ccp_flujodeventas-e-b-s-documents_lwc>
+                        </div>
+                    </template>
+
+                    <template if:true={showBtnInventario}>
+                        <div class="slds-col">
+                            <lightning-button 
+                                variant="brand-outline" 
+                                label="Validar Inventario" 
+                                title="" 
+                                onclick={handleValidarInventario}>
+                            </lightning-button>
+                        </div>
+                    </template>  
+
+                    <template if:true={showBtnEnviarAprobacion}>
+                        <div class="slds-col">
+                            <lightning-button 
+                                variant="brand-outline" 
+                                label="Enviar a final" 
+                                title="" 
+                                onclick={handleEnviarAFinal}>
+                            </lightning-button>
+                        </div>
+                    </template>                
+                    
+                    <template if:true={shwbtnRegistrarAm}>
+                        <div class="slds-col">
+                            <lightning-button  class="slds-m-right_xx-small" variant="brand" label="Registrar cuenta amdocs" title="" onclick={handlerCreateAccount}></lightning-button>
+                        </div>
+                    </template>
+
+                    <template if:true={showBtnGenerarPdf}>
+                        <div class="slds-col">
+                            <lightning-button class="slds-m-right_xx-small" variant="brand-outline" label="Cotización" title="" onclick={handleGenerarPDF}></lightning-button>
+                        </div>
+                    </template>
+
+                    <template if:true={showBtnOrdenProgramacion}>
+                        <div class="slds-col">
+                            <lightning-button class="slds-m-right_xx-small" variant="brand-outline" label="Orden de programación" title="" onclick={handleOrdenProgramacion}></lightning-button>
+                        </div>
+                    </template>
+
+                    <template if:true={showBtnGenerarPedidos}>
+                        <div class="slds-col">
+                            <lightning-button  class="slds-m-right_xx-small" variant="brand" label="Pedido" title="" onclick={handlerOrder}></lightning-button>
+                        </div>
+                    </template>
+
+                    <template if:true={showBtnNext}>
+                        <div class="slds-col">
+                            <lightning-button variant="brand" label="Siguiente" title="" onclick={handleNext} disabled={isDisabledNext}></lightning-button>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </footer>
+        <!-- FOOTER -->
+    </article>
+
+    <!-- ADD ONS -->
+    <template if:true={isOpenAddOn}>
+        <c-ccp_modelador-addons onsubmitaddons={handleSubmitModalAddon}  onsubmitsim={handleSubmitModalSim} onclose={handleCloseModal} selected-bot={selectedBot} id-quote={acuerdoVentaRoot.idQuote} facturacion={facturacion} json-configuracion-familia={jsonMapConfiguracionFamilia} tipo-secciones={tipoSecciones}></c-ccp_modelador-addons>
+    </template>
+
+    <!-- Generar ordenes-->
+    <template if:true={isOpenGenerarOrden}>
+        <c-ccp_modelador-generar-orden_lwc onclosemodal={handleCloseModalOrder} acuerdo={acuerdoVentaRoot} is-generate-order={acuerdoVentaRoot.Acuerdo.generoOrdenes} ongenerateorder={handelGenerateOrder}></c-ccp_modelador-generar-orden_lwc>
+    </template>
+    <!-- Generar ordenes-->
+    <!-- MENSAJE DE CONFORMACIÓN: VALIDACIÓN DE INVENTARIO -->
+    <template if:true={isOpenConfirmation}>  
+        <div class="slds-modal slds-fade-in-open slds-backdrop">  
+            <div class="slds-modal__container">  
+            
+            <div class="slds-modal__header slds-modal__header_empty">  
+                <lightning-button-icon icon-name="utility:close" alternative-text="Close this window" size="large"  
+                variant="bare-inverse" onclick={closeModal} class="slds-modal__close">  
+                </lightning-button-icon>
+            </div>  
+            <div class="slds-modal__content slds-p-around_medium">  
+                <P style="text-align: center;">Uno o más equipos de la oferta tienen inventario NULO, confirme disponibilidad antes de continuar.  
+                </P>  
+            </div>  
+            <div class="slds-modal__footer">  
+                <lightning-button  label="Aceptar" variant="brand" onclick={handleConfirmar}>  
+                </lightning-button>  
+            </div>  
+            </div>  
+        </div>  
+    </template>
+
+    <!-- MENSAJE DE CONFORMACIÓN: GENERADOR PDF -->
+    <template if:true={isOpenPdfConfirmation}>  
+        <div class="slds-modal slds-fade-in-open slds-backdrop">  
+            <div class="slds-modal__container">  
+            
+            <div class="slds-modal__header slds-modal__header_empty">  
+                <lightning-button-icon icon-name="utility:close" alternative-text="Close this window" size="large"  
+                variant="bare-inverse" onclick={handleClosePDFConfirmacion} class="slds-modal__close">  
+                </lightning-button-icon>
+            </div>  
+            <div class="slds-modal__header">
+                <h1 id="modal-heading-01" class="slds-modal__title slds-hyphenate">¿Deseas generar el pdf?</h1>
+              </div>
+            <div class="slds-modal__content slds-p-around_medium">  
+                <P style="text-align: center;">Después de generado el PDF, no se podrá hacer ninguna modificación en la distribución
+                </P>  
+            </div>  
+            <div class="slds-modal__footer">  
+                <lightning-button  label="Cancelar" variant="brand-outline" onclick={handleClosePDFConfirmacion} class="slds-m-left_x-small">  
+                </lightning-button> 
+                <lightning-button  label="Aceptar" variant="brand" onclick={handleConfirmarGenerarPDF} class="slds-m-left_x-small">  
+                </lightning-button>  
+            </div>  
+            </div>  
+        </div>  
+    </template>
+    <!-- MENSAJE DE CONFORMACIÓN: GENERADOR PDF -->
+
+    <!-- MENSAJE DE CONFORMACIÓN: GENERADOR PEDIDOS -->
+    <template if:true={isOpenOrderConfirmation}>  
+        <div class="slds-modal slds-fade-in-open slds-backdrop">  
+            <div class="slds-modal__container">  
+            
+            <div class="slds-modal__header slds-modal__header_empty">  
+                <lightning-button-icon icon-name="utility:close" alternative-text="Close this window" size="large"  
+                variant="bare-inverse" onclick={handleCloseOrderConfirmation} class="slds-modal__close">  
+                </lightning-button-icon>
+            </div>  
+            <div class="slds-modal__header">
+                <h1  class="slds-modal__title slds-hyphenate">¿Deseas generar los pedidos?</h1>
+              </div>
+            <div class="slds-modal__content slds-p-around_medium">  
+                <P style="text-align: center;">Después de generar los pedidos, no se podrá hacer ninguna modificación en las direcciones de entrega y personas autorizadas
+                </P>  
+            </div>  
+            <div class="slds-modal__footer">  
+                <lightning-button  label="Cancelar" variant="brand-outline" onclick={handleCloseOrderConfirmation} class="slds-m-left_x-small">  
+                </lightning-button> 
+                <lightning-button  label="Aceptar" variant="brand" onclick={handleConfirmarGenerarOrder} class="slds-m-left_x-small">  
+                </lightning-button>  
+            </div>  
+            </div>  
+        </div>  
+    </template>
+    <!-- MENSAJE DE CONFORMACIÓN: GENERADOR PDPEDIDOS -->
+      <!-- MENSAJE DE CONFORMACIÓN: CREACION CUENTA AMDOCS -->
+      <template if:true={isOpenCreateAccount}>  
+        <c-ccp_create-account-amdocs_lwc record-id={acuerdoVentaRoot.idCuenta} onclose={handleOpenCreateAccount}></c-ccp_create-account-amdocs_lwc>
+    </template>
+
+    <template if:true={isOpenOrdenProgramacion}>
+        <c-ccp_modelador-orden-programacion-ebs_lwc record-id={acuerdoVentaRoot.idQuote} onclose={handleCloseOrdenProgramacion} ongeneratedprogrammingorder={handleGeneratedProgrammingOrder}></c-ccp_modelador-orden-programacion-ebs_lwc>
+    </template>
+</template>

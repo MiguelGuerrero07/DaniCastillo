@@ -1,0 +1,97 @@
+<!--
+  @Description                           : 
+  @Author                                : Juan Gomez
+  @Company                               : Globant México
+  @Last modified on                      : 11-19-2026
+  @Last modified by                      : ChangeMeIn@UserSettingsUnder.SFDoc
+  @Information about changes (versions)  : 
+ ============================================================================== 
+ No.            Date                 Author                  Description 
+ 1.0                              Juan Gomez               Creation - Copy from cpp_UploadCustomerDocuments_lwc
+-->
+<template>
+  <template if:true={documentacionEBS}>
+    <lightning-card title="Carga de Documentos">
+      <template if:true={showLoadingSpinner}>
+        <lightning-spinner alternative-text="Loading" size="large"></lightning-spinner>
+      </template>
+      <div class="c-container">
+        <lightning-layout vertical-align="stretch" multiple-rows="true" class="x-large">
+            <lightning-layout-item flexibility="auto" padding="around-small" class="custom-box">
+              <template for:each={lstUploadDocuments} for:item="item">
+                <ol key={item.strDocumentType}>
+                   
+                  <lightning-layout vertical-align="stretch" multiple-rows="true" class="x-large">
+                        <lightning-layout-item flexibility="auto" padding="around-small" class="custom-box">
+                          <div class="c-container">
+                            <lightning-layout vertical-align="stretch" multiple-rows="true" class="x-large">
+                                <lightning-layout-item flexibility="auto" padding="around-small" class="custom-box">
+                                  <div class="slds-grid slds-gutters">
+                                    <div class="slds-col slds-size_1-of-8">
+                                      <span>
+                                        <template if:true={item.boolIsLoaded}>
+                                          <lightning-icon size="small" icon-name="standard:task2" alternative-text="Documento Cargado" title="Documento Cargado"></lightning-icon>
+                                        </template>
+                                      </span>
+                                    </div>
+                                    <div class="slds-col slds-size_4-of-8">
+                                      <span>{item.strName}</span>
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-8">
+                                      <span>
+                                        <input type="radio" name="Radiobutton" data-id={item.strDocumentType} value={item} onchange={handleRadioButton}>
+                                      </span>
+                                    </div>
+                                  </div>
+                                </lightning-layout-item>
+                            </lightning-layout>
+                        </div>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                
+                </ol>
+              </template>
+            </lightning-layout-item>
+            <lightning-layout-item flexibility="auto" padding="around-small" class="custom-box">
+                <!--accept=".xlsx, .xls, .csv, .png, .doc, .docx, .pdf"-->
+                <template if:true={showUpdateDocument}>
+                  <lightning-layout vertical-align="stretch" multiple-rows="true" class="x-large">
+                    <lightning-layout-item flexibility="auto" padding="around-small" class="custom-box">
+                      <div class="slds-m-around_medium">
+                        <lightning-input type="file" 
+                          accept=".pdf, .jpg, .png"
+                          label="Cargar documento" 
+                          onchange={openfileUpload}>
+                        </lightning-input>
+                
+                        <template if:true={fileData}>
+                          <p>{fileData.filename}</p>
+                        </template><br>
+                        <div class="slds-grid">
+                          <div class="slds-col"> 
+                            <template if:true={showButtonSend}>
+                              <lightning-button variant="brand" label="Enviar" title="Actualizar documento." onclick={handleButtonUploadDocument} ></lightning-button>
+                            </template>
+                            <template if:true={showButtonNext}>
+                              <lightning-button variant="brand-outline" label="Visualizar" title="Visualizar PDF" onclick={handleButtonNext} ></lightning-button>
+                            </template>
+                          </div>  
+                          <div class="slds-col"> 
+                            <lightning-button variant="destructive" label="Cancelar" title="Borrar documento." onclick={handleButtonUploadDocumentCancel} ></lightning-button>
+                          </div>
+                        </div>
+                      </div>
+                      <div if:true={ShowUpdateDocSpinner}>                
+                        <div class="slds-is-relative" style="height:2rem;">
+                          <lightning-spinner alternative-text="Loading..."></lightning-spinner>
+                        </div>
+                      </div>
+                    </lightning-layout-item>
+                  </lightning-layout>
+                </template>
+            </lightning-layout-item>
+        </lightning-layout>
+      </div>
+    </lightning-card>
+  </template>
+</template>

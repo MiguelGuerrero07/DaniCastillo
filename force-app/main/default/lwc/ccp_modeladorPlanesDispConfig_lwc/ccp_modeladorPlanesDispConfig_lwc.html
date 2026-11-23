@@ -1,0 +1,94 @@
+<!--
+  @description       : 
+  @author            : josue.quintanar@globant.com
+  @group             : 
+  @last modified on  : 11-08-2022
+  @last modified by  : daniel.garcia02@globant.com
+-->
+<template>
+    <!-- CAMBIAR PLAN -->
+    <div class="slds-m-vertical_x-small">
+        <c-ccp_modelador-banner-plan_lwc plan={selectedPlan} onchangeplan={handlerChangePlan}> </c-ccp_modelador-banner-plan_lwc>
+    </div>
+    <!-- CAMBIAR PLAN -->
+
+    <lightning-accordion allow-multiple-sections-open active-section-name={activeSectionsDispositivos}>
+        
+        <lightning-accordion-section name="A" label="Configurar el plan seleccionado">
+            <div class="slds-grid slds-gutters slds-var-m-bottom_small">
+                <div class="slds-col slds-size_1-of-3">
+                    <lightning-combobox data-id="input-compromiso" name="compromiso" label="Compromiso:" value={compromisoValue} options={optionsCompromiso} onchange={handleChangeCompromiso} dropdown-alignment="auto" required="true"></lightning-combobox>
+                </div>
+            </div>
+        </lightning-accordion-section>
+        
+    <!-- CAMBIAR DISPOSITIVO -->
+    <div class="slds-m-vertical_x-small">
+        <c-ccp_modelador-banner-dispositivo_lwc dispositivo={_selectedDispositivo} onchangedispositivo={handlerChangeDispositivo} solo-b-y-d={soloBYD}> </c-ccp_modelador-banner-dispositivo_lwc>
+    </div>
+    <!-- CAMBIAR DISPOSITIVO -->
+            <lightning-accordion-section name="B" label="Configurar plan seleccionado y dispositivo">
+                <div class="slds-grid slds-gutters">
+                    <div class="slds-col slds-size_1-of-3">
+                        <lightning-input onchange={handleChangeSubscripciones} data-id="input-cantidad-dispositivos" type="number" value={subscripcionesValue} name="subscripciones" label="Especificar cantidad de suscripciones:" required="true" min="1" max="999"></lightning-input>
+                    </div>
+                </div>
+                <template if:false={mostrarContenido}>
+                    <div class="slds-grid slds-gutters">
+                        <div class="slds-col slds-size_2-of-3">
+                            <div style="display: inline-block;" class="slds-align-middle slds-m-right_small">
+                                <label class="slds-form-element__label" for="input-opciones-pago">Opciones de pago:</label>
+                                <lightning-radio-group 
+                                    id="input-opciones-pago"
+                                    data-id="input-opciones-pago"
+                                    name="opcionesPago"
+                                    label=""
+                                    variant="label-hidden"
+                                    options={optionsPago}
+                                    value={valueOptionsPago}
+                                    class="strong-text"
+                                    type="button"
+                                    onchange={handleChangeOptionsPago}>
+                                </lightning-radio-group>
+                            </div>
+                            <template if:true={showCuotas}>
+                                <div style="display: inline-block;" class="slds-align-middle">
+                                    <div class="slds-grid slds-gutters">
+                                        <div class="slds-col slds-size_1-of-1" style="display: block;">
+                                            <lightning-combobox 
+                                                name="numCuotas" 
+                                                label="Cuotas:" 
+                                                value={valueCuotas} 
+                                                options={optionsCuotas} 
+                                                onchange={handleChangeCuotas} 
+                                                placeholder=""
+                                                data-id="input-cuotas"
+                                                required="true"
+                                                dropdown-alignment="auto"
+                                                >
+                                            </lightning-combobox>
+                                        </div>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </template>                           
+            </lightning-accordion-section>
+
+    <!--TIPO DE MOVIMIENTO  -->
+    <!-- <template if:true={opportunityExists}> -->
+        <lightning-accordion-section name="C" label="Configurar tipo de venta">
+            <div class="slds-grid slds-gutters">
+                <div class="slds-col slds-size_1-of-3">
+                    <lightning-combobox data-id="input-movimiento" name="tipoventa" label="Tipo de Venta" 
+                    value={tipoMovimientoValue} 
+                    options={tipoMovimientoOptions} 
+                    onchange={handleChangeTipoMovimiento} required></lightning-combobox>
+                </div>
+            </div>
+        <!--Tipo de Venta-->
+        </lightning-accordion-section>
+    <!-- </template> -->
+    </lightning-accordion>
+</template>

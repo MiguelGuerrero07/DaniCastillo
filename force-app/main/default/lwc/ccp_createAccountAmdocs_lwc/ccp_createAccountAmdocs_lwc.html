@@ -1,0 +1,195 @@
+<!--
+  @description       : 
+  @author            : estefania.jaramillo@globant.com
+  @group             : 
+  @last modified on  : 08-10-2026
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+   <template if:true={infoAccount} >
+    <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open slds-modal_medium">
+        <div class="slds-modal__container">
+            <!-- Modal/Popup Box LWC header here -->
+            <header class="slds-modal__header">
+                <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closeModal}>
+                    <lightning-icon icon-name="utility:close"
+                        alternative-text="close"
+                        variant="inverse"
+                        size="small" ></lightning-icon>
+                    <span class="slds-assistive-text">Close</span>
+                </button>
+    
+                <!-- <span>Opportunities</span> -->
+                <h2 class="slds-text-heading_medium slds-hyphenate">
+                     <span class="c-amdocs">amdocs / </span> <span class="slds-text-heading_small">Registrar cuenta</span>
+                </h2>
+            </header>
+            <!-- Modal/Popup Box LWC body starts here -->
+            <div class="slds-modal__content slds-p-around_medium">
+                <lightning-record-edit-form record-id={recordId} object-api-name="Account"   data-id="accountForm" onsuccess={handleSuccess} onsubmit ={handleSubmit}>
+                    <lightning-messages></lightning-messages>
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-size_1-of-1">                                   
+                            
+                            <div class="slds-text-heading_small">Detalle de la cuenta</div>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1">
+                            <!-- <lightning-input-field field-name="CCP_SubtipoDeFacturacion__c"> </lightning-input-field> -->
+                            
+                            <div class="slds-text-heading_small">{infoAccount.name}</div>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="AccountSource" required data-id="required"></lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="Industry" required data-id="required"></lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2"> 
+                            <lightning-input-field field-name="CCP_Region__c" required data-id="required"> </lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1">                                   
+                            
+                            <div class="slds-text-heading_small">Detalle del cliente</div>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="CCP_AliasDelCliente__c" required data-id="required"> </lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-output-field field-name="CCP_RFC__c"> </lightning-output-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="CCP_TipoDeFacturacion__c" required data-id="required"> </lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="CCP_SubtipoDeFacturacion__c" required data-id="required"> </lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="CCP_CFDI__c" required data-id="required"> </lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="CCP_RegimenFiscal__c" required data-id="required"> </lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="CCP_RegimenSocietario__c" required data-id="required"> </lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="CCP_CicloDeCorte__c" > </lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="CCP_PaisDeOrigen__c"> </lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="CCP_OtorgaSuConsentimiento__c" > </lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="CCP_EnvIoDePublicidadProductos__c" > </lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="CCP_MetodoEntregaFacturacion__c" > </lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="CCP_Acepta_Aviso_de_Privacidad__c" required data-id="avisoPrivacidad"> </lightning-input-field>
+                        </div>
+                        
+                        <br/>
+                        
+                    </div>
+                    <!-- <lightning-button
+                        class="slds-m-top_small"
+                        variant="brand"
+                        type="submit"
+                        name="update"
+                        label="Update"
+                    >
+                    </lightning-button> -->
+                    <!-- <lightning-button class="slds-m-top_small" type="submit" label="Registrar Cuenta">
+                    </lightning-button> -->
+                </lightning-record-edit-form>
+                <lightning-record-edit-form record-id={infoAccount.idContacto} data-id="contactForm" object-api-name="Contact"  onsuccess={handleSuccessContact} onsubmit ={handleSubmit}>
+                    <lightning-messages></lightning-messages>
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-size_1-of-1">                                   
+                            
+                            <div class="slds-text-heading_small">Detalle del contacto</div>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="FirstName" required data-id="required"></lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="MiddleName"> </lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="LastName" required data-id="required"> </lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="Suffix" required data-id="required"> </lightning-input-field>
+                        </div> 
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="Birthdate" required data-id="required" data-validation="custom"> </lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="Email" required data-id="required"> </lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="CCP_Contrasena__c" required data-id="required">  </lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="CCP_TipoDeIDPersonal__c" required data-id="required"> </lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="CCP_Genero__c" required data-id="required" > </lightning-input-field>
+                        </div> 
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="CCP_NumeroID__c" required data-id="required"> </lightning-input-field>
+                        </div>         
+                      
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="CCP_TipoCliente__c" > </lightning-input-field>
+                        </div> 
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="CPP_RangoIngresos__c" required data-id="required"> </lightning-input-field>
+                        </div> 
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="CCP_CURP__c" required data-id="required"> </lightning-input-field>
+                        </div> 
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="CCP_ResidenteEnMexico__c"> </lightning-input-field>
+                        </div> 
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="CCP_CorreoElectronicoCorporativo__c" required data-id="required"> </lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="CCP_TelefonoCorporativo__c"   required data-id="required"> </lightning-input-field>
+                        </div> 
+                        <div class="slds-col slds-size_1-of-2" hidden>
+                            <lightning-input-field field-name="AccountId" value={recordId}> </lightning-input-field>
+                        </div> 
+                       
+                        <br/>                              
+                        
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-1">
+                        <!-- <lightning-input-field field-name="CCP_SubtipoDeFacturacion__c"> </lightning-input-field> -->
+                        <div class="slds-text-heading_small">Dirección</div>
+                    </div>
+
+                    <c-ccp_direcciones-C-P_lwc is-account={isAccoount} record-id={recordId} ></c-ccp_direcciones-C-P_lwc>
+                 
+                </lightning-record-edit-form>
+            </div>
+            <!-- Modal/Popup Box LWC footer starts here -->
+            <footer class="slds-modal__footer">
+                <button class="slds-button slds-button_neutral" onclick={closeModal} title="Cancelar">Cancelar</button>
+                <button class="slds-button slds-button_brand" onclick={submitDetails} title="Enviar">Enviar</button>
+            </footer>
+        </div>
+        <template if:true={isLoading}>
+            <div>
+                <lightning-spinner alternative-text="Loading" size="large" variant="brand"></lightning-spinner>
+            </div>
+        </template>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+   </template>
+</template>

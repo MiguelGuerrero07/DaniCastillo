@@ -1,0 +1,93 @@
+.custom-p-horizontal_x-large{
+    padding-left: 5rem;
+    padding-right: 5rem;
+}
+
+.custom-m-horizontal_x-large{
+    margin-left: 5rem;
+    margin-right: 5rem;
+}
+
+.custom_badge{
+    height: 20px;
+    width: 20px;
+    text-align: center;
+    margin-right: 5px;
+    background-color: #1a1b1e;
+    color: white;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.my-fallback-color {
+    --sds-c-icon-color-background: gray;
+}
+
+.custom-link:hover{
+    cursor: pointer;
+}
+
+.strong-text .slds-form-element__legend {
+    font-weight: 200;
+}
+
+.iconColor{
+    fill : none;
+    stroke: gray;
+    stroke-width: 0.6;
+}
+.iconContainer{
+    width : 40px;
+    height:40px;
+    display:inline-block;
+    clip-path: polygon(20% 0, 100% 0%, 100% 100%, 20% 100%);
+}
+
+.custom-semaforo{
+    width : 40px;
+    height: 40px;
+    display:inline-block;
+    /* clip-path: polygon(20% 0, 100% 0%, 100% 100%, 20% 100%); */
+    border-radius: 50%;
+    background: #89D77B;
+    background: -webkit-radial-gradient(center, #89D77B, #2EB143);
+    background: -moz-radial-gradient(center, #89D77B, #2EB143);
+    background: radial-gradient(ellipse at center, #89D77B, #2EB143);
+}
+
+.custom-title{
+    /* font-size: var(--lwc-font_size_4,0.875rem); */
+    color: var(--lwc-palette_indigo_50,#1b96ff);
+    /* font-size: 14px; */
+}
+
+.custom_none-onclick:focus{
+    outline: 0;
+    box-shadow:none;
+}
+
+.box{
+    height: 30px;
+    padding: 5px;
+    display: inline-block;
+    /* width: 100px; */
+    color: white;
+    background-color: #014486;
+    border: 1px solid #014486;
+}
+
+.sub-box{
+    height: 30px;
+    padding: 5px;
+    display: inline-block;
+    border: 1px solid #014486;
+}
+
+.custom-radial-gradient {
+    border-style: solid;
+    border-width: 1px;
+    border-top: 0px;
+    border-right: 0px;
+    border-left: 0px;
+    border-image: radial-gradient(rgb(0, 159, 219), rgb(0, 159, 219)) 1;
+  }

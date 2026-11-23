@@ -1,0 +1,108 @@
+<!--
+  @description       : 
+  @author            : josue.quintanar@globant.com
+  @group             : 
+  @last modified on  : 05-19-2023
+  @last modified by  : estefania.jaramillo@globant.com
+-->
+<template>
+    <!-- HEADER -->
+    <div style="border-bottom: 1px solid #eeeeee;">
+        <h1 class="slds-text-heading_small slds-p-vertical_xx-small">Crear acuerdo > <span class="slds-text-title">{_acuerdo.tipoAcuerdo}</span> </h1>
+    </div>
+
+
+    <!-- BANNER INFORMACIÓN -->
+    <div class="slds-card contain-card slds-m-vertical_small slds-p-around_small" style="background-color: #fafaf9;">
+        <div class="slds-grid slds-gutters">
+            <div class="slds-col slds-size_2-of-8 slds-align-middle">
+                    <!-- <lightning-badge label={item.index} style="font-size: 10px;" class="slds-badge_inverse"></lightning-badge> -->
+                <div class="slds-align-middle" style="display: inline-block;">         
+                    <!-- <lightning-badge label={index} style="font-size: 10px;" class="slds-badge_inverse"></lightning-badge> -->
+                    <div class="iconContainer iconColor">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52"><g><path xmlns="http://www.w3.org/2000/svg" d="M39.3 26.9c0 1-.9 1.9-1.9 1.9H14.6c-1 0-1.9-.9-1.9-1.9V25c0-1 .9-1.9 1.9-1.9h22.9c1 0 1.9.9 1.9 1.9v1.9h-.1zm-3.8 11.4c0 1-.9 1.9-1.9 1.9h-19c-1 0-1.9-.9-1.9-1.9v-1.9c0-1 .9-1.9 1.9-1.9h19.1c1 0 1.9.9 1.9 1.9v1.9h-.1zM12.7 13.5c0-1 .9-1.9 1.9-1.9h19.1c1 0 1.9.9 1.9 1.9v1.9c0 1-.9 1.9-1.9 1.9H14.6c-1 0-1.9-.9-1.9-1.9v-1.9zM41.2 4H10.8C7.6 4 5 6.6 5 9.7v32.4c0 3.1 2.6 5.7 5.7 5.7h30.5c3.1 0 5.7-2.6 5.7-5.7V9.7C47 6.6 44.4 4 41.2 4z"></path></g></svg>
+                    </div>
+                </div>
+                <div class="slds-align-middle" style="display: inline-block;">
+                    <p class="slds-text-title slds-m-left_small"> Acuerdo: <span style="color: #0176d3;border-bottom: 1px dashed #0176d3;"> {_acuerdo.nombreAcuerdo}</span></p>
+                    <p class="slds-text-title slds-m-left_small">ATTuid Personal Venta: <span class="custom-text">{_acuerdo.attuid}</span></p>
+                    <!-- <p class="slds-text-title slds-m-left_small"><lightning-icon icon-name="utility:lock" title="lock" size="xx-small"></lightning-icon>{item.compromiso} meses de Compromiso</p> -->
+                </div>
+            </div>
+            <div class="slds-col slds-size_2-of-8 slds-align-middle">
+                <p class="slds-text-title custom-title" >Tipo Configurador Oferta:</p>
+                <p class="slds-text-title custom-text">
+                    {_acuerdo.tipoConfiguradorOferta}
+                </p>
+            </div>
+            <div class="slds-col slds-size_2-of-8 slds-align-middle">
+                <p class="slds-text-title custom-title" >Total Líneas Prospectadas:</p>
+                <p class="slds-text-title custom-text">
+                    <lightning-formatted-number value={_acuerdo.totalLineasProspectadas}></lightning-formatted-number>
+                    <span class="slds-m-left_small circle circle-lineas-prospectadas"></span>
+                </p>
+            </div>
+            <div class="slds-col slds-size_2-of-8 slds-align-middle">
+                <p class="slds-text-title custom-title">Total Líneas Activas:</p>
+                <p class="slds-text-title custom-text">
+                    <lightning-formatted-number value={_acuerdo.totalLineasActivas}></lightning-formatted-number>
+                    <span class="slds-m-left_small circle circle-lineas-activas"></span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- FORMULARIO -->
+    <div class="form-_acuerdo">
+        <div class="slds-grid slds-gutters">
+            <div class="slds-col slds-size_1-of-2">
+                <!-- <lightning-input data-id="input-nombre-_acuerdo" type="text" label="Nombre Acuerdo" readonly="true" required="true" value={_acuerdo.nombre}></lightning-input> -->
+                <lightning-textarea data-id="input-descripcion" onchange={handleChangeInputs} name="descripcion" label="Descripción" value={_acuerdo.descripcion} required="true" readonly={isCompleteAcuerdo}></lightning-textarea>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <lightning-input data-id="input-orden-compra" type="text" label="No. Orden Compra" name="ordenCompra" onchange={handleChangeInputs} value={_acuerdo.ordenCompra} readonly={isCompleteAcuerdo}></lightning-input>
+                <!-- <lightning-input data-id="input-attuid" type="text" label="ATTuid Personal Venta" required="true" value={_acuerdo.attuid} readonly="true"></lightning-input> -->
+            </div>
+        </div>
+        <div class="slds-grid slds-gutters">
+            <div class="slds-col slds-size_1-of-2">
+                <lightning-input data-id="input-nombre-contrato" type="text" label="Nombre Contrato"  name="contrato" onchange={handleChangeInputs} value={_acuerdo.contrato} readonly={isCompleteAcuerdo}></lightning-input>
+                <!-- <lightning-input data-id="input-porcentaje-minimo" type="number" label="Porcentaje Comisión" name="comision" onchange={handleChangeInputs} value={_acuerdo.comision} step="1" min="0" max="100" readonly={isCompleteAcuerdo}></lightning-input> -->
+                <!-- <lightning-input class="slds-m-top_x-small" style="display: inline-block;" checked={_acuerdo.portabilidad} type="toggle" onchange={handleChangeInputs} label="Portabilidad" name="portabilidad" readonly={isCompleteAcuerdo}></lightning-input> -->
+                <!-- <br/> -->
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <lightning-combobox data-id="input-tipo-contrato" name="tipoContrato" label="Tipo Contrato" onchange={handleChangeInputs} value={_acuerdo.tipoContrato} options={tipoContratoOptions} required="true" readonly={isCompleteAcuerdo} dropdown-alignment="auto"></lightning-combobox>
+                <br/>
+                <!-- <lightning-input data-id="input-folio-producto" type="text" label="Folio Producto" readonly="true" value={_acuerdo.folio}></lightning-input> -->
+            </div>
+        </div>
+        <div class="slds-grid slds-gutters">
+            <div class="slds-col slds-size_1-of-2">
+                <lightning-input data-id="input-monto-minimo" type="number" label="Monto Mínimo" name="montoMin" onchange={handleChangeInputs} value={_acuerdo.montoMin} formatter="currency" step="0.01" readonly={isCompleteAcuerdo}></lightning-input>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <lightning-input data-id="input-monto-maximo" type="number" label="Monto Máximo" name="montoMax" onchange={handleChangeInputs} value={_acuerdo.montoMax} formatter="currency" readonly={isCompleteAcuerdo}></lightning-input>
+            </div>
+        </div>
+        <!-- - Eliminado- -->
+    </div>
+    <!-- - Folios Pre-autorizados - -->
+    <div class="slds-grid slds-gutters">
+        <div class="slds-col slds-size_1-of-2">
+            <lightning-combobox data-id="input-folios-autorizados" name="foliosAutorizados" label="Folios Pre-autorizados" onchange={handleChangeInputs} value={_acuerdo.foliosAutorizados} options={foliosAutorizadosOptions} readonly={isCompleteAcuerdo} dropdown-alignment="auto"></lightning-combobox>
+        </div>
+        <div class="slds-col slds-size_1-of-2">
+            <lightning-input 
+                data-id="input-copiar-de" 
+                type="text" 
+                label="Copiar de" 
+                name="copiarDe" 
+                onchange={handleChangeInputs} 
+                value={_acuerdo.copiarDe} 
+                readonly={isCompleteAcuerdo}
+                help="Folio del pedido (SFDCXXXXXXXX) o nombre del acuerdo (AC-XXXXXXXXXX) a replicar">
+            </lightning-input>
+        </div>
+    </div>
+</template>

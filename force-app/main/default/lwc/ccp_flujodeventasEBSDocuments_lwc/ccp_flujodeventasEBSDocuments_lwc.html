@@ -1,0 +1,115 @@
+<!--
+  @description       : 
+  @author            : jesus.corzo@globant.com
+  @group             : 
+  @last modified on  : 05-11-2026
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+    <template if:true={documentacionEBS}>
+        <div style="height: 35px;">
+            <lightning-button icon-name="utility:opened_folder" label="Visualizar Documentos" title="Visualizar Documentos" onclick={handle_paymentbox} class="slds-m-left_x-small"  style="float: left;"></lightning-button>
+        </div>
+    </template>
+    <!-- Modal: Lista de Documentos - Inicia -->
+    <template if:true={isModalOpen}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <!-- Header-->
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={handle_btnCloseModal}>
+                    <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse" size="small" ></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Listado de Documentos</h2>
+                </header>
+                <!-- Body -->
+                <div class="slds-modal__content slds-p-around_medium" style="height: auto;" id="modal-content-id-1">
+                    <div style="width: 100%;">
+                        <div style="width: 100%;">
+                            <!-- Contenido de Documentos-->
+                            <table>
+                                <tr>
+                                    <th>Documento</th>
+                                    <th style="text-align: center;">Código</th>
+                                    <th style="text-align: center;">Formato</th>
+                                    <th style="text-align: center;">Fecha de Carga</th>
+                                    <th style="text-align: center;">Acción</th>
+                                </tr>
+                                <template if:true={intNoExistRecords}>
+                                    <tr>
+                                        <td colspan="5" style="text-align: center;">Por el momento, no se ha realizado la carga de algún documento en el flujo de venta.</td>
+                                    </tr>
+                                </template>
+                                <template if:true={intExistRecords}>
+                                    <template for:each={lstDocumentos} for:item="oRow">
+                                        <tr key={oRow.documentType}>
+                                            <td>{oRow.description}</td>
+                                            <td style="text-align: center;">{oRow.documentType}</td>
+                                            <td style="text-align: center;">{oRow.format}</td>
+                                            <td style="text-align: center;">{oRow.uploadDate}</td>
+                                            <td style="text-align: center;"><lightning-button data-orderid={oRow.orderid} data-doctype={oRow.documentType} data-formatext={oRow.format} data-name={oRow.description} variant="base" icon-name="utility:preview" label="Ver" title="Ver" class="slds-m-left_x-small" style="float: left;" onclick={handle_obtPrevDocument}></lightning-button></td>
+                                        </tr>
+                                    </template>
+                                </template>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <!-- Footer-->
+                <footer class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" onclick={handle_btnCloseModal}>Cerrar</button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+    <!-- Modal: Lista de Documentos - Termina -->
+    <!-- Modal: Previsualizar Documentos - Inicia -->
+    <template if:true={isModalOpenPrev}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-02" aria-modal="true" aria-describedby="modal-content-id-2" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <!-- Header-->
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={handle_btnCloseModalPrev}>
+                    <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse" size="small" ></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 id="modal-heading-02" class="slds-text-heading_medium slds-hyphenate">Previsualización de Documento</h2>
+                </header>
+                <!-- Body -->
+                <div class="slds-modal__content slds-p-around_medium" style="height: auto;" id="modal-content-id-2">
+                    <div style="width: 100%;">
+                        <div style="width: 100%;">
+                            <!-- Contenido Previsualización-->
+                            <div style="width: auto; height: 600px; margin-top: -3rem;">
+                                <template if:true={isLoadingPreview}>
+                                    <div class="slds-is-relative" style="min-height: 10vh; margin-top: 3rem;">
+                                      <lightning-spinner alternative-text="Cargando..." size="medium"></lightning-spinner>
+                                    </div>
+                                </template>
+                                <template if:true={isFilePfd}>
+                                    <c-ccp_-generador-p-d-f_lwc record-id={cpmorderId}></c-ccp_-generador-p-d-f_lwc>
+                                </template>
+                                <template if:true={isFileImg}>
+                                    <div class="slds-is-relative" style="min-height: 10vh; margin-top: 3rem;">
+                                        <img src={cpmimgdata}>
+                                    </div>
+                                </template>
+                                <template if:true={isDownloadFile}>
+                                    Descargando documento.
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Footer-->
+                <footer class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" onclick={handle_btnCloseModalPrev}>Cerrar</button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+    <!-- Modal: Previsualizar Documentos - Inicia -->
+</template>

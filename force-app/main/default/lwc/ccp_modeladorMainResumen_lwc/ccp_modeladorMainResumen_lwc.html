@@ -1,0 +1,11 @@
+<!--
+  @description       : 
+  @author            : josue.quintanar@globant.com
+  @group             : 
+  @last modified on  : 05-12-2023
+  @last modified by  : estefania.jaramillo@globant.com
+-->
+<template>
+    <lightning-button variant="base" class="custom_none-onclick" label="Agregar" title="Agregar" icon-name="utility:add" onclick={handlerAddOferta} disabled={isenabledactions}></lightning-button>
+    <c-ccp_modelador-resumen-bots_lwc lst-ofertas-negocios={_lstOfertasNegocio} onaddoferta={handlerAddOferta} ondeleteoferta={handlerDeleteOferta} onaddaddon={handlerAddAddon} is-available-acciones={isAvailableAcciones} onmodificarsubscripciones={handlerModificarSubscripciones} ingreso-total={ingresoTotal} is-mostrar-impuestos={_isMostrarImpuestos} map-impuestos-root={mapImpuestosRoot}  onasignarnir={handleSelectedNIR} ></c-ccp_modelador-resumen-bots_lwc>
+</template>
